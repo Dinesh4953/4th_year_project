@@ -35,7 +35,18 @@ if TESSERACT_WIN.exists():
 SWM_RULES_PATH = Path("swm_rules/swm_rules_india.txt")
 DEFAULT_MODEL_PATH = Path("models/ecovision_vit_best.keras")
 DEFAULT_LABELS_PATH = Path("models/label_maps.json")
-LLM_MODEL = os.getenv("ECOVISION_LLM_MODEL", "openai/gpt-oss-20b")
+def _get_secret(key: str, default: str = "") -> str:
+    """Read config from environment (.env) first, falling back to Streamlit Cloud secrets."""
+    val = os.getenv(key, "")
+    if val:
+        return val
+    try:
+        return str(st.secrets.get(key, default))
+    except Exception:
+        return default
+
+
+LLM_MODEL = _get_secret("ECOVISION_LLM_MODEL", "openai/gpt-oss-20b")
 
 
 @keras.saving.register_keras_serializable(package="EcoVision")
@@ -157,6 +168,25 @@ def extract_ocr_text(rgb_arr: np.ndarray) -> str:
         return ""
 
 
+def _ensure_model_files() -> bool:
+    """Ensure ViT weights and label map exist locally, downloading from secrets URLs if configured."""
+    if DEFAULT_MODEL_PATH.exists() and DEFAULT_LABELS_PATH.exists():
+        return True
+
+    model_url = _get_secret("ECOVISION_MODEL_URL", "")
+    labels_url = _get_secret("ECOVISION_LABELS_URL", "")
+    if not model_url or not labels_url:
+        return False
+
+    DEFAULT_MODEL_PATH.parent.mkdir(parents=True, exist_ok=True)
+    for url, dest in ((model_url, DEFAULT_MODEL_PATH), (labels_url, DEFAULT_LABELS_PATH)):
+        if not dest.exists():
+            req = urllib.request.Request(url, headers={"User-Agent": "EcoVisionAI/1.0"})
+            with urllib.request.urlopen(req, timeout=180) as resp, open(dest, "wb") as out_f:
+                out_f.write(resp.read())
+    return DEFAULT_MODEL_PATH.exists() and DEFAULT_LABELS_PATH.exists()
+
+
 @st.cache_resource
 def load_vision_model():
     model = keras.models.load_model(str(DEFAULT_MODEL_PATH))
@@ -241,13 +271,16 @@ def main() -> None:
     st.title("EcoVisionAI: Smart Waste Classification & Recycling")
     st.caption("Vision Transformer (ViT) + Multimodal Barcode/OCR + SWM Rules RAG")
 
-    api_key = os.getenv("GROQ_API_KEY", "")
+    api_key = _get_secret("GROQ_API_KEY", "")
     if not api_key:
-        st.error("GROQ_API_KEY not found in `.env`.")
+        st.error("GROQ_API_KEY not found in `.env` or Streamlit Secrets.")
         st.stop()
 
-    if not DEFAULT_MODEL_PATH.exists() or not DEFAULT_LABELS_PATH.exists():
-        st.error("Saved ViT model not found in `models/`. Run Phase 1 training first.")
+    if not _ensure_model_files():
+        st.error(
+            "Saved ViT model not found in `models/`. Run Phase 1 training locally, "
+            "or set `ECOVISION_MODEL_URL` and `ECOVISION_LABELS_URL` in Streamlit Secrets."
+        )
         st.stop()
 
     uploaded_img = st.file_uploader("Upload Waste Image", type=["jpg", "jpeg", "png", "webp"])

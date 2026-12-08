@@ -1,5 +1,7 @@
 # EcoVisionAI: Smart Waste Classification & Regulation-Aware Recycling
 
+**Live Demo:** **[Launch EcoVisionAI Web App](https://your-live-app-link-here)**
+
 **EcoVisionAI** is a regulation-aware AI waste sorting and disposal recommendation system built with **TensorFlow / Keras (Vision Transformer)**, **OpenCV Barcode + OpenFoodFacts**, **Tesseract OCR**, and **LangChain + FAISS + Groq RAG** grounded in India's **Solid Waste Management (SWM) Rules, 2016** and **Plastic Waste Management (PWM) Rules, 2016**.
 
 Instead of hardcoding municipal disposal laws inside neural network weights, EcoVisionAI **decouples visual waste perception from policy reasoning**. Updating recycling regulations only requires editing the SWM rules text file—with zero model retraining.
@@ -87,8 +89,8 @@ flowchart LR
 ### Step 1: Clone & Install Dependencies
 Python **3.10 – 3.12** is recommended:
 ```bash
-git clone <repository-url>
-cd quick-darwin
+git clone https://github.com/Dinesh4953/4th_year_project.git
+cd 4th_year_project
 pip install -r requirements.txt
 ```
 *(Optional for packaging OCR on Windows: install [Tesseract OCR](https://github.com/UB-Mannheim/tesseract/wiki) to `C:\Program Files\Tesseract-OCR\`. The app runs cleanly even if Tesseract is not installed.)*
@@ -104,7 +106,7 @@ ECOVISION_LLM_MODEL=openai/gpt-oss-20b
 ### Step 3: Obtain the Trained ViT Model (`models/`)
 Because `data/` and `models/` are excluded in `.gitignore`, choose either option:
 * **Option A — Train Automatically (Recommended):** Open **`EcoVisionAI_Vision_Pipeline.ipynb`** in VS Code, Jupyter, or Google Colab (T4 GPU) and click **Run All**. It automatically downloads TrashNet (~43 MB), cleans and splits the dataset, trains the `EfficientNetV2B0`-ViT model, and saves `models/ecovision_vit_best.keras` and `models/label_maps.json`.
-* **Option B — Use Pretrained Weights (If Provided in Releases):** Download `ecovision_vit_best.keras` and `label_maps.json` from the repository's **Releases** page and place both inside a `models/` directory.
+* **Option B — Use Pretrained Weights (From Releases):** Download `ecovision_vit_best.keras` and `label_maps.json` from [GitHub Releases](https://github.com/Dinesh4953/4th_year_project/releases) and place both inside a `models/` directory.
 
 ### Step 4: Launch the Application
 * **Streamlit Web UI:**
