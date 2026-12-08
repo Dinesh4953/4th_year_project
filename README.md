@@ -1,76 +1,112 @@
-# EcoVisionAI: Smart Waste Classification & SWM Disposal System
+# EcoVisionAI: Smart Waste Classification & Regulation-Aware Recycling
 
-EcoVisionAI is a regulation-aware waste classification and disposal recommendation framework built with **TensorFlow / Keras (Vision Transformer)**, **OpenCV Barcode + OpenFoodFacts**, **Tesseract OCR**, and **LangChain + FAISS + Groq RAG** grounded in Indian **Solid Waste Management (SWM) Rules, 2016**.
+**EcoVisionAI** is a regulation-aware AI waste sorting and disposal recommendation system built with **TensorFlow / Keras (Vision Transformer)**, **OpenCV Barcode + OpenFoodFacts**, **Tesseract OCR**, and **LangChain + FAISS + Groq RAG** grounded in India's **Solid Waste Management (SWM) Rules, 2016** and **Plastic Waste Management (PWM) Rules, 2016**.
 
----
-
-## Repository Contents
-
-| File / Folder | Purpose |
-| :--- | :--- |
-| `EcoVisionAI_Vision_Pipeline.ipynb` | **Phase 1:** Auto-downloads TrashNet (`2,527` images, 6 classes), cleans images, applies Keras augmentation, trains the 2-stage `EfficientNetV2B0`-ViT model, and saves `models/ecovision_vit_best.keras`. |
-| `EcoVisionAI_RAG_Pipeline.ipynb` | **Phase 2 (Notebook):** Loads the saved ViT model, scans barcodes/OCR, retrieves Indian SWM rules from FAISS, and generates disposal advice. |
-| `app.py` | **Phase 2 (Web App):** Simple Streamlit interface to upload a waste image, choose condition & Indian State/Region, and get instant disposal instructions. |
-| `swm_rules/swm_rules_india.txt` | Verified National (SWM Rules 2016 / PWM Rules 2016) & State-wise disposal rules across India. |
-| `requirements.txt` | Python dependencies required to run both Phase 1 and Phase 2. |
-
-> **Note on `.gitignore`:** Large datasets (`data/`), trained weights (`models/`), generated plots (`reports/`), and secrets (`.env`) are intentionally excluded from Git. Follow the steps below to set them up on any new laptop.
+Instead of hardcoding municipal disposal laws inside neural network weights, EcoVisionAI **decouples visual waste perception from policy reasoning**. Updating recycling regulations only requires editing the SWM rules text file—with zero model retraining.
 
 ---
 
-## How to Run on a New Laptop (Step-by-Step)
+## Architecture Overview
 
-### Step 1: Clone the Repository
-```bash
-git clone <YOUR_GITHUB_REPO_URL>
-cd quick-darwin
+```mermaid
+flowchart LR
+    A["Waste Image + Condition + Indian State"] --> B["224x224 Preprocessing\n(EXIF Fix, RGB, Letterbox)"]
+    B --> C["EfficientNetV2B0 + Vision Transformer (ViT)\n(6 Waste Material Classes)"]
+    A --> D["Multimodal Tools\n(OpenCV Barcode / OpenFoodFacts + Tesseract OCR)"]
+    C & D --> E["FAISS Vector DB\n(all-MiniLM-L6-v2 + Indian SWM Rules)"]
+    E --> F["Groq LLM\n(Policy Reasoning)"]
+    F --> G["Actionable Guidance\n(Plastic/Not, Dry/Wet Stream, Bin, Steps & Rule)"]
 ```
 
-### Step 2: Install Python Dependencies
-Python **3.10 – 3.12** is recommended (use a clean virtual environment or Conda environment):
+---
+
+## Key Features
+
+* **Pure TensorFlow & Keras Vision Transformer (`ViT`):**
+  * **8-Step Automated Image Cleaning:** Corrupt-file removal, EXIF orientation fix, RGB channel standardization, blank/low-res filtering, Laplacian blur scoring, MD5 & perceptual `dHash` deduplication, optional CLAHE/denoising, and aspect-preserving `224×224` letterbox resizing.
+  * **Keras Augmentation Pipeline:** `RandomFlip` (horizontal & vertical), `RandomRotation`, `RandomZoom`, custom serializable `RandomShear`, `RandomTranslation`, and `RandomContrast`.
+  * **2-Stage Fine-Tuning:** `EfficientNetV2B0` spatial patch stem (`training=False` BatchNorm protection) + `Conv2D` patch projection + learnable `AddPositionEmbedding` + 2 `MultiHeadAttention` Transformer encoder blocks + residual skip fusion, evaluated with 2-view Test-Time Augmentation (TTA).
+* **Multimodal Packaging Inspection:** Extracts visible barcodes (`cv2.barcode.BarcodeDetector` + OpenFoodFacts API) and printed label/resin text (`pytesseract`).
+* **National & State-Aware SWM RAG:** Retrieves both material-specific contamination/preparation clauses and State-specific regulations across India (*All India, Andhra Pradesh, Delhi, Gujarat, Karnataka, Kerala, Maharashtra, Rajasthan, Tamil Nadu, Telangana, Uttar Pradesh, West Bengal*).
+* **Clear Actionable Output:** Reports **Plastic or Not**, **Waste Stream** (*Dry Waste / Wet Waste / Domestic Hazardous / Dry Residual Non-Recyclable*), **Disposal Action & Bin** (`RECYCLE` / `COMPOST` / `HAZARDOUS` / `DISPOSE`), **Exact Preparation Steps**, and **SWM & State Rule Citation**.
+
+---
+
+## Model Performance (TrashNet Held-Out Test Set — 368 Images)
+
+| Metric | Score |
+| :--- | :---: |
+| **Test Accuracy** | **89.13%** |
+| **Weighted Precision** | **90.21%** |
+| **Weighted Recall** | **89.13%** |
+| **Weighted F1-Score** | **89.31%** |
+
+<details>
+<summary>Per-Class Test Breakdown (6 Classes)</summary>
+
+| Waste Category | Precision | Recall | F1-Score | Support |
+| :--- | :---: | :---: | :---: | :---: |
+| `cardboard` | 96.49% | 91.67% | 94.02% | 60 |
+| `glass` | 89.47% | 90.67% | 90.07% | 75 |
+| `metal` | 81.94% | 98.33% | 89.39% | 60 |
+| `paper` | 93.51% | 85.71% | 89.44% | 84 |
+| `plastic` | 96.61% | 82.61% | 89.06% | 69 |
+| `trash` | 62.96% | 85.00% | 72.34% | 20 |
+
+</details>
+
+---
+
+## Repository Structure
+
+```text
+├── EcoVisionAI_Vision_Pipeline.ipynb   # Phase 1: Auto-download TrashNet, image cleaning, augmentation & 2-stage ViT training
+├── EcoVisionAI_RAG_Pipeline.ipynb      # Phase 2: Standalone SWM FAISS RAG + Barcode/OCR + Groq inference notebook
+├── app.py                              # Streamlit web application (ViT + Barcode/OCR + State-aware SWM RAG)
+├── swm_rules/
+│   └── swm_rules_india.txt             # Verified Indian SWM Rules 2016, PWM Rules & State variations
+├── requirements.txt                    # Python package dependencies
+└── .gitignore                          # Excludes datasets (data/), weights (models/), reports/, tests/, and .env
+```
+
+---
+
+## Quick Start (Run on Any Laptop)
+
+### 1. Clone & Install Dependencies
+Python **3.10 – 3.12** is recommended:
 ```bash
+git clone <repository-url>
+cd quick-darwin
 pip install -r requirements.txt
 ```
-*(Optional for packaging OCR text reading on Windows: install [Tesseract OCR](https://github.com/UB-Mannheim/tesseract/wiki) to `C:\Program Files\Tesseract-OCR\`. The app still works cleanly without it.)*
+*(Optional for packaging OCR on Windows: install [Tesseract OCR](https://github.com/UB-Mannheim/tesseract/wiki) to `C:\Program Files\Tesseract-OCR\`. The app runs cleanly even if Tesseract is not installed.)*
 
-### Step 3: Add Your Groq API Key (`.env`)
-1. Create a free API key at [Groq Console](https://console.groq.com/).
-2. Create a file named `.env` in the project root (`quick-darwin/.env`) and add:
-   ```env
-   GROQ_API_KEY=your_groq_api_key_here
-   ECOVISION_LLM_MODEL=openai/gpt-oss-20b
-   ```
-   *(You can also change `ECOVISION_LLM_MODEL` to any active model enabled on your Groq account, such as `openai/gpt-oss-120b` or `qwen/qwen3.8-27b`.)*
+### 2. Configure Your Groq API Key
+Create a `.env` file in the project root using a free API key from [Groq Console](https://console.groq.com/):
+```env
+GROQ_API_KEY=your_groq_api_key_here
+ECOVISION_LLM_MODEL=openai/gpt-oss-20b
+```
+*(Set `ECOVISION_LLM_MODEL` to any chat model enabled on your Groq account, such as `openai/gpt-oss-20b`, `openai/gpt-oss-120b`, or `qwen/qwen3.8-27b`.)*
 
-### Step 4: Get the Trained ViT Model (`models/`)
-Because `models/` is ignored in `.gitignore`, choose **one** of these two options:
+### 3. Obtain the Trained ViT Model (`models/`)
+Because `data/` and `models/` are excluded in `.gitignore`, choose either option:
+* **Option A — Train Automatically (Recommended):** Open **`EcoVisionAI_Vision_Pipeline.ipynb`** in VS Code, Jupyter, or Google Colab (T4 GPU) and click **Run All**. It automatically downloads TrashNet (~43 MB), cleans and splits the dataset, trains the `EfficientNetV2B0`-ViT model, and saves `models/ecovision_vit_best.keras` and `models/label_maps.json`.
+* **Option B — Use Pretrained Weights (If Provided in Releases):** Download `ecovision_vit_best.keras` and `label_maps.json` from the repository's **Releases** page and place both inside a `models/` directory.
 
-* **Option A — Automatic Training (No Extra Download Links Needed):**  
-  Open **`EcoVisionAI_Vision_Pipeline.ipynb`** in VS Code / Jupyter (or Google Colab with a free T4 GPU) and click **Run All**.  
-  It will automatically:
-  1. Download the clean **TrashNet** dataset (~43 MB),
-  2. Clean and split the images into `data/cleaned_trashnet/` (`train` / `val` / `test`),
-  3. Train the `EfficientNetV2B0`-ViT model, and
-  4. Save `models/ecovision_vit_best.keras` and `models/label_maps.json` automatically.
-
-* **Option B — Pretrained Model Download (Skip Training):**  
-  Download `ecovision_vit_best.keras` and `label_maps.json` from the project's **GitHub Releases** or shared drive link:  
-  * **Download Link:** `<ADD_YOUR_GITHUB_RELEASE_OR_GOOGLE_DRIVE_LINK_HERE>`  
-  Create a `models/` folder in the project root and place both files inside:
-  ```text
-  quick-darwin/
-  └── models/
-      ├── ecovision_vit_best.keras
-      └── label_maps.json
-  ```
-
-### Step 5: Run EcoVisionAI
-
-* **Option 1 — Launch the Streamlit Web App:**
+### 4. Launch the Application
+* **Streamlit Web UI:**
   ```bash
   streamlit run app.py
   ```
-  Upload any waste photo (`cardboard`, `glass`, `metal`, `paper`, `plastic`, or `trash`), choose **Waste Condition** (`Clean / Dry` or `Dirty / Food or Oil Residue`) and **State / Region**, and click **Classify & Get SWM Disposal Advice**.
+* **Or Phase 2 RAG Notebook:** Open **`EcoVisionAI_RAG_Pipeline.ipynb`** and click **Run All**.
 
-* **Option 2 — Run the RAG Notebook Step-by-Step:**  
-  Open **`EcoVisionAI_RAG_Pipeline.ipynb`** and click **Run All**.
+---
+
+## Contributors
+
+**Department of Computer Science and Engineering (AI & ML)**  
+Mohan Babu University, Tirupati, India — **Batch 10**  
+* Kaviti Saranya • Maragani Sahithi • Miriyala Dinesh Kumar • Anuma Harshitha  
+* **Supervisor:** Ms. B. Rajani, Assistant Professor, Dept. of CSE (AI & ML)
