@@ -1,6 +1,6 @@
 # EcoVisionAI: Smart Waste Classification & Regulation-Aware Recycling
 
-**Live Demo:** **[Launch EcoVisionAI Web App](https://your-live-app-link-here)**
+**Live Demo:** **[Launch EcoVisionAI Web App](https://dinesh4953-4th-year-project-app-okz6qe.streamlit.app/)**
 
 **EcoVisionAI** is a regulation-aware AI waste sorting and disposal recommendation system built with **TensorFlow / Keras (Vision Transformer)**, **OpenCV Barcode + OpenFoodFacts**, **Tesseract OCR**, and **LangChain + FAISS + Groq RAG** grounded in India's **Solid Waste Management (SWM) Rules, 2016** and **Plastic Waste Management (PWM) Rules, 2016**.
 
