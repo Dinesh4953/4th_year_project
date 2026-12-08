@@ -1,0 +1,226 @@
+SOLID WASTE MANAGEMENT (SWM) RULES & RECYCLING GUIDELINES (INDIA)
+Reference Framework: Solid Waste Management Rules, 2016 (MoEFCC, Government of India),
+Plastic Waste Management Rules, 2016 (and amendments), and E-Waste Management Rules.
+
+================================================================================
+SECTION 1: MANDATORY SOURCE SEGREGATION STREAMS (SWM RULES 2016, RULE 4)
+================================================================================
+Every waste generator (households, institutions, commercial establishments) must
+segregate waste at source into three primary streams and hand them over to
+authorized waste collectors:
+
+1. WET WASTE / BIODEGRADABLE WASTE -> GREEN BIN -> Action: COMPOST
+   - Includes: Food waste, kitchen scraps, vegetable and fruit peels, leftover
+     cooked food, tea leaves, coffee grounds, eggshells, garden trimmings, leaves.
+   - Processing: Sent for aerobic composting, vermicomposting, or biomethanation.
+   - Prohibited: Never mix plastics, metals, glass, sanitary pads, or batteries
+     into the Green Bin.
+
+2. DRY WASTE / RECYCLABLE WASTE -> BLUE BIN -> Action: RECYCLE
+   - Includes: Clean paper, cardboard cartons, PET plastic bottles (Resin #1),
+     HDPE rigid plastics (Resin #2), clean aluminum and steel cans, metal lids,
+     intact glass bottles and jars.
+   - Processing: Sent to Material Recovery Facilities (MRFs) for sorting, baling,
+     and mechanical recycling into secondary raw materials.
+   - Mandatory Requirement: Dry recyclables must be EMPTY, CLEAN, and DRY so
+     food liquids or oils do not spoil paper and cardboard in the collection vehicle.
+
+3. DOMESTIC HAZARDOUS WASTE -> RED / BLACK BIN -> Action: HAZARDOUS
+   - Includes: Used household batteries (AA/AAA, lithium-ion, button cells),
+     compact fluorescent lamps (CFLs), tube lights, mercury thermometers,
+     discarded paint tins, pesticide/insecticide spray cans, expired or unused
+     medicines, syringes, and small e-waste.
+   - Processing: Must be stored separately and handed over strictly to authorized
+     domestic hazardous waste collection centers or TSDF facilities. Never burn
+     or mix with normal household dry or wet trash.
+
+4. SANITARY & NON-RECYCLABLE RESIDUAL WASTE -> WRAPPED SEPARATELY -> Action: DISPOSE
+   - Includes: Used diapers, sanitary napkins, blood-soaked bandages, cigarette
+     butts, heavily soiled mixed wrappers, sweepings dust, and worn composite shoes.
+   - Processing: Sanitary waste must be wrapped securely in newspaper or a
+     biodegradable pouch marked with a red dot and handed over separately for safe
+     incineration or engineered sanitary landfilling.
+
+================================================================================
+SECTION 2: MATERIAL-SPECIFIC RULES & CONTAMINATION PROTOCOLS
+================================================================================
+
+[MATERIAL: PLASTIC (PET, HDPE, FILM, UTENSILS, STYROFOAM, CONTAINERS)]
+- Clean Rigid Plastics (PET #1 water/soda bottles, HDPE #2 shampoo/milk jugs):
+  * Disposal Action: RECYCLE | Bin: Blue Bin (Dry Recyclable).
+  * Preparation: Empty remaining liquid, rinse lightly if sticky or sugary, crush
+    or flatten the bottle to save space, and keep caps attached or sorted per
+    municipal MRF instructions.
+- Dirty / Food-Contaminated Plastics (oily containers, unwashed food trays):
+  * Preparation Rule: Rinse off food oil, dairy, or sauces and air-dry before
+    placing in the Blue Bin. If heavily stained with industrial chemicals or
+    burnt grease that cannot be washed off, divert to Residual Disposal (Action:
+    DISPOSE) so clean recycling batches are not contaminated.
+- Plastic Film, Wrappers, Carry Bags, Straws, Single-Use Utensils & Styrofoam:
+  * Note under Plastic Waste Management (PWM) Rules: Thin single-use plastic
+    bags (<120 microns), plastic cutlery, and polystyrene/styrofoam foodware are
+    restricted/banned in many Indian municipalities.
+  * Clean dry LDPE/PP films and clean wrappers: Collect dry for MRF /
+    Refuse-Derived Fuel (RDF) or cement co-processing (Action: RECYCLE / RECOVER).
+  * Food-soiled wrappers, disposable straws, plastic gloves: Action: DISPOSE
+    (Residual/Sanitary waste; gloves used for medical/cleaning hygiene must be
+    bagged safely as sanitary/hazardous residual).
+
+[MATERIAL: PAPER & CARDBOARD]
+- Clean Paper (newspapers, office paper, notebooks, paper bags) & Cardboard Boxes:
+  * Disposal Action: RECYCLE | Bin: Blue Bin (Dry Recyclable).
+  * Preparation: Keep completely dry. Remove plastic tape, staples, or foam
+    inserts where possible, and flatten cardboard cartons before binning.
+- Contaminated / Oily / Wet Cardboard (greasy pizza boxes, food-soaked paper):
+  * Critical Rule: Food oil and grease permanently bind to paper fibers and
+    cannot be separated during water-pulping in paper mills. Greasy paper or
+    cardboard MUST NOT be put in the Blue Paper Recycling Bin.
+  * Action: Tear off any clean unstained lid for the Blue Bin (RECYCLE); send
+    greasy, food-soiled portions to Green Bin composting (COMPOST) if unbleached
+    and uncoated, or Residual Waste (DISPOSE) if plastic-lined.
+
+[MATERIAL: METAL (ALUMINUM CANS, TIN CANS, FOIL, SCRAP METAL, POP TABS)]
+- Aluminum Beverage Cans, Tin Food Cans, Pop Tabs, Clean Scrap Metal:
+  * Disposal Action: RECYCLE | Bin: Blue Bin (Dry Recyclable).
+  * Preparation: Drain and rinse beverage/food residue from cans. Aluminum is
+    infinitely recyclable and saves up to 95% energy compared to virgin ore.
+- Aluminum Foil:
+  * Clean foil: Scrunch into a ball (at least golf-ball size so MRF eddy-current
+    separators detect it) and place in Blue Bin (Action: RECYCLE).
+  * Heavily food-caked or burnt foil that cannot be wiped clean: Action: DISPOSE
+    in non-recyclable residual waste.
+
+[MATERIAL: GLASS (BOTTLES, JARS, BROKEN GLASS)]
+- Intact Glass Bottles and Jars:
+  * Disposal Action: RECYCLE | Bin: Blue Bin (Dry Recyclable) or dedicated Glass
+    drop-off bin.
+  * Preparation: Empty and rinse thoroughly; remove metal or plastic lids and
+    bin them separately as dry recyclables.
+- Broken Glass / Shards:
+  * Worker Safety Rule (SWM Rules 2016): Never place loose broken glass directly
+    into plastic trash bags or mixed dry bins where it can severely injure
+    sanitation workers during manual sorting.
+  * Action: DISPOSE safely (or authorized glass recovery) by wrapping broken
+    pieces tightly in thick newspaper/cardboard box, sealing with tape, and
+    clearly labeling "CAUTION: BROKEN GLASS" on the outside.
+
+[MATERIAL: COMPOSITE PACKAGING (PAPER / PLASTIC, TETRAPAKS, METAL / PLASTIC)]
+- Paper-Plastic Laminates (Tetra Pak beverage cartons, coated coffee cups) and
+  Metal-Plastic Laminates (chip pouches, blister packs, squeezable tubes):
+  * Disposal Action: RECYCLE (Specialized MRF / MLP Recovery) if clean and dry;
+    otherwise DISPOSE as dry residual / RDF fuel.
+  * Preparation: Empty and rinse Tetra Paks, flatten, and place in the Dry
+    Waste (Blue Bin) for specialized hydrapulping or Refuse-Derived Fuel (RDF)
+    recovery. Blister packs containing leftover expired tablets must be handled
+    via pharmacy take-back / domestic hazardous stream.
+
+[MATERIAL: ORGANIC / FOOD WASTE]
+- Food Waste, Fruit & Vegetable Peels, Coffee Grounds, Yard Waste:
+  * Disposal Action: COMPOST | Bin: Green Bin (Wet Biodegradable Waste).
+  * Preparation: Remove all plastic bags, rubber bands, foil wrappers, and
+    utensils before placing organic waste in the Green Bin or home composter.
+
+[MATERIAL: TRASH / RESIDUAL / MIXED NON-RECYCLABLE WASTE]
+- Category: Non-Recyclable Residual Waste (Trash) — Plastic: Depends (often mixed/soiled films or non-recyclable scraps; NOT standard recyclable PET/HDPE) | Waste Stream: Dry Residual Waste (Non-Recyclable).
+- Disposal Action: DISPOSE | Bin: Residual / Reject Dry Bin (NOT Green Wet Bin, and NOT clean Blue Recyclable Bin).
+- Rule (SWM Rules 2016, Rule 4 & Schedule II): Residual "trash" that cannot be recycled or composted (such as mixed dirty wrappers, damaged non-recyclable items, dust, cigarette butts, or unidentifiable scraps) must be kept dry and sent for Waste-to-Energy / Refuse-Derived Fuel (RDF) or engineered sanitary landfilling so it does not contaminate clean Blue Bin recyclables.
+- Preparation: Ensure no wet food or liquid leaks out; if the item is actually a clean plastic carry bag, check local state rules—thin plastic carry bags (<120 microns) are banned across India and must not go into clean paper/bottle recycling streams unless collected for authorized RDF recovery.
+
+[MATERIAL: HAZARDOUS & SPECIAL WASTE (BATTERIES, CIGARETTES, SHOES, ROPES)]
+- Batteries (AA, AAA, Lithium-Ion, Button Cells):
+  * Disposal Action: HAZARDOUS | Bin: Red / Domestic Hazardous Bin.
+  * Rule: Contains toxic heavy metals (lead, cadmium, lithium, mercury) and
+    poses fire hazards in compactors. Tape battery terminals and hand over only
+    to authorized e-waste/hazardous collection centers. Never throw in Blue or
+    Green bins.
+- Cigarette Butts:
+  * Disposal Action: DISPOSE (Residual Non-Recyclable Waste).
+  * Rule: Cellulose acetate filters are non-biodegradable plastic containing
+    toxic tar and nicotine; extinguish completely and bin in residual waste.
+- Shoes, Ropes & Strings, Non-Recyclable Residual ("Trash"):
+  * Disposal Action: DISPOSE (Residual Dry / Sanitary Landfill or Waste-to-Energy).
+  * Rule: Tangled ropes/strings jam MRF conveyor sorting rollers; keep out of
+    clean recyclable streams unless directed to specialized textile/RDF drop-off.
+
+================================================================================
+SECTION 3: STRICT OUTPUT POLICY FOR ECOVISIONAI DECISIONS
+================================================================================
+EcoVisionAI must always restrict its final disposal recommendation to one of
+exactly four safe, regulation-compliant actions:
+  1. RECYCLE   (Blue Bin / Dry MRF / Specialized MLP Recovery)
+  2. COMPOST   (Green Bin / Wet Biodegradable Stream)
+  3. HAZARDOUS (Red Bin / Authorized Hazardous & E-Waste Drop-Off)
+  4. DISPOSE   (Residual / Wrapped Sanitary Waste / Engineered Safe Disposal)
+
+Categories such as "Reuse" or "Repair" are omitted for automated visual waste
+sorting due to hygiene and contamination safety risks.
+
+================================================================================
+SECTION 4: NATIONAL & STATE-WISE RULES ACROSS INDIA
+================================================================================
+National Baseline (Applies Across All Indian States & Union Territories):
+- Solid Waste Management (SWM) Rules, 2016 and Plastic Waste Management (PWM)
+  Rules, 2016 (amended 2021/2022) mandate nationwide 3-stream segregation at source
+  (Green Bin = Wet/Compost, Blue Bin = Dry/Recycle, Red Bin = Domestic Hazardous),
+  and ban identified Single-Use Plastic (SUP) items nationwide since July 1, 2022
+  (earbuds with plastic sticks, balloon sticks, candy/ice-cream sticks, thermocol
+  for decoration, plastic plates, cups, glasses, cutlery, straws, trays, sweet-box
+  wrapping films, PVC banners <100 microns, and plastic carry bags <120 microns).
+
+State-Specific Enforcement & Local Variations:
+- [STATE: ALL INDIA (NATIONAL SWM RULES 2016)]
+  * Standard MoEFCC 3-stream segregation applies nationwide: Wet (Green Bin),
+    Dry Recyclables (Blue Bin), Domestic Hazardous (Red Bin), plus the July 2022
+    national ban on single-use plastics and <120 micron carry bags.
+
+- [STATE: ANDHRA PRADESH]
+  * Follows SWM Rules 2016 & PWM Rules 2016 with Urban Local Body (ULB)
+    3-bin door-to-door segregation (Wet, Dry, Hazardous). Strict localized plastic
+    bans apply in temple/eco-sensitive zones (including Tirupati) and select
+    municipal corporations (such as Vijayawada and Tadipatri) banning plastic
+    carry bags regardless of thickness.
+
+- [STATE: TELANGANA]
+  * Follows SWM Rules 2016 & PWM Rules 2016 along with the national July 2022
+    Single-Use Plastic ban. Municipal bodies (such as GHMC Hyderabad) enforce
+    bans on <120 micron carry bags and mandate dry/wet source segregation into
+    Blue and Green bins for MRF and composting recovery.
+
+- [STATE: TAMIL NADU]
+  * Enforces a strict statewide blanket ban (since January 1, 2019, under the
+    Environment Protection Act and Tamil Nadu G.O. Ms. No. 84) on single-use
+    non-biodegradable plastic carry bags, plastic plates, cups, water packets,
+    and straws regardless of thickness, alongside mandatory SWM 2016 Blue/Green/Red
+    source segregation.
+
+- [STATE: KARNATAKA]
+  * Enforces a statewide complete ban on plastic carry bags, banners, flex,
+    plates, cups, and spoons regardless of thickness, paired with strict urban
+    local body (e.g., BBMP) segregation into Wet (Green), Dry Recyclable (Blue),
+    and Sanitary/Hazardous reject streams with penalties for mixed waste.
+
+- [STATE: KERALA]
+  * Enforces strict restrictions on single-use plastic carry bags, plates, cups,
+    and flags under PWM Rules, with Haritha Karma Sena / Clean Kerala Company
+    door-to-door collection of clean, dried non-biodegradable dry recyclables and
+    multi-layered plastic for recycling or cement kiln co-processing (RDF).
+
+- [STATE: MAHARASHTRA]
+  * Enforces the stringent Maharashtra Plastic and Thermocol Notification (March
+    2018) banning single-use plastic carry bags, thermocol items, disposable
+    plastic cutlery/plates/cups, and laminated single-use foodware statewide,
+    alongside SWM Rules 2016 dry/wet/hazardous segregation.
+
+- [STATE: DELHI]
+  * National Capital Territory (DPCC / MCD) enforces strict penalties under PWM
+    Rules 2016 and the nationwide Single-Use Plastic ban (cutlery, thermocol,
+    straws, wrapping films, <120 micron carry bags) along with source-level
+    Blue (Dry), Green (Wet), and Domestic Hazardous segregation.
+
+- [STATE: GUJARAT | RAJASTHAN | UTTAR PRADESH | WEST BENGAL | OTHER INDIAN STATES & UTs]
+  * All remaining Indian States and Union Territories enforce the MoEFCC National
+    SWM Rules, 2016 (Green/Blue/Red source segregation) and PWM Rules, 2016
+    including the nationwide July 1, 2022 Single-Use Plastic ban and minimum
+    120-micron carry-bag thickness rule enforced by respective State Pollution
+    Control Boards (SPCBs) and Urban Local Bodies.
+
