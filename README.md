@@ -71,9 +71,20 @@ flowchart LR
 
 ---
 
-## Quick Start (Run on Any Laptop)
+## Quick Start (Execution Order: What to Run First & Next)
 
-### 1. Clone & Install Dependencies
+| Order | File | What It Does | When to Run |
+| :---: | :--- | :--- | :--- |
+| **1st** | `pip install -r requirements.txt` + create `.env` | Installs packages & sets `GROQ_API_KEY` | Once during setup |
+| **2nd** | **`EcoVisionAI_Vision_Pipeline.ipynb`** | Downloads TrashNet, cleans images, trains ViT & saves `models/` | **Run once** (skip if you already have `models/`) |
+| **3rd** | **`app.py`** (`streamlit run app.py`) | Launches the Web UI for image upload + SWM disposal advice | Run anytime (no retraining needed) |
+| **3rd (Alt)** | **`EcoVisionAI_RAG_Pipeline.ipynb`** | Runs the same Phase 2 RAG + Barcode/OCR step-by-step in notebook | Optional alternative to `app.py` |
+
+*(Do not run `swm_rules/swm_rules_india.txt`, `requirements.txt`, or `.env` directly—they are loaded automatically by `app.py` and `EcoVisionAI_RAG_Pipeline.ipynb`.)*
+
+---
+
+### Step 1: Clone & Install Dependencies
 Python **3.10 – 3.12** is recommended:
 ```bash
 git clone <repository-url>
@@ -82,7 +93,7 @@ pip install -r requirements.txt
 ```
 *(Optional for packaging OCR on Windows: install [Tesseract OCR](https://github.com/UB-Mannheim/tesseract/wiki) to `C:\Program Files\Tesseract-OCR\`. The app runs cleanly even if Tesseract is not installed.)*
 
-### 2. Configure Your Groq API Key
+### Step 2: Configure Your Groq API Key
 Create a `.env` file in the project root using a free API key from [Groq Console](https://console.groq.com/):
 ```env
 GROQ_API_KEY=your_groq_api_key_here
@@ -90,12 +101,12 @@ ECOVISION_LLM_MODEL=openai/gpt-oss-20b
 ```
 *(Set `ECOVISION_LLM_MODEL` to any chat model enabled on your Groq account, such as `openai/gpt-oss-20b`, `openai/gpt-oss-120b`, or `qwen/qwen3.8-27b`.)*
 
-### 3. Obtain the Trained ViT Model (`models/`)
+### Step 3: Obtain the Trained ViT Model (`models/`)
 Because `data/` and `models/` are excluded in `.gitignore`, choose either option:
 * **Option A — Train Automatically (Recommended):** Open **`EcoVisionAI_Vision_Pipeline.ipynb`** in VS Code, Jupyter, or Google Colab (T4 GPU) and click **Run All**. It automatically downloads TrashNet (~43 MB), cleans and splits the dataset, trains the `EfficientNetV2B0`-ViT model, and saves `models/ecovision_vit_best.keras` and `models/label_maps.json`.
 * **Option B — Use Pretrained Weights (If Provided in Releases):** Download `ecovision_vit_best.keras` and `label_maps.json` from the repository's **Releases** page and place both inside a `models/` directory.
 
-### 4. Launch the Application
+### Step 4: Launch the Application
 * **Streamlit Web UI:**
   ```bash
   streamlit run app.py
