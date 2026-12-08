@@ -45,15 +45,11 @@ def _get_secret(key: str, default: str = "") -> str:
     if val:
         return val
     try:
-        if hasattr(st.secrets, "load_if_populated"):
-            if not st.secrets.load_if_populated():
+        if hasattr(st.secrets, "load_if_toml_exists"):
+            if not st.secrets.load_if_toml_exists():
                 return default
         else:
-            has_secrets = getattr(st.secrets, "_secrets", None) is not None or any(
-                Path(p).exists() for p in getattr(st.secrets, "_file_paths", ())
-            )
-            if not has_secrets:
-                return default
+            st.secrets._parse(print_exceptions=False)
         return str(st.secrets.get(key, default))
     except Exception:
         return default
