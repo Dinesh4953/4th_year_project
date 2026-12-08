@@ -106,7 +106,7 @@ ECOVISION_LLM_MODEL=openai/gpt-oss-20b
 ### Step 3: Obtain the Trained ViT Model (`models/`)
 Because `data/` and `models/` are excluded in `.gitignore`, choose either option:
 * **Option A — Train Automatically (Recommended):** Open **`EcoVisionAI_Vision_Pipeline.ipynb`** in VS Code, Jupyter, or Google Colab (T4 GPU) and click **Run All**. It automatically downloads TrashNet (~43 MB), cleans and splits the dataset, trains the `EfficientNetV2B0`-ViT model, and saves `models/ecovision_vit_best.keras` and `models/label_maps.json`.
-* **Option B — Use Pretrained Weights (From Releases):** Download `ecovision_vit_best.keras` and `label_maps.json` from [GitHub Releases](https://github.com/Dinesh4953/4th_year_project/releases) and place both inside a `models/` directory.
+* **Option B — Use Pretrained Weights (From Releases):** Download `ecovision_model.zip` from [GitHub Releases](https://github.com/Dinesh4953/4th_year_project/releases) and extract `ecovision_vit_best.keras` and `label_maps.json` into a `models/` directory.
 
 ### Step 4: Launch the Application
 * **Streamlit Web UI:**

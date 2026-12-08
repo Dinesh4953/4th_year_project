@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 import urllib.request
+import zipfile
 from operator import itemgetter
 from pathlib import Path
 from typing import Dict, Optional
@@ -168,22 +170,51 @@ def extract_ocr_text(rgb_arr: np.ndarray) -> str:
         return ""
 
 
+def _download_to_path(url: str, dest: Path) -> None:
+    """Stream a remote asset to disk without buffering the entire file in memory."""
+    req = urllib.request.Request(url, headers={"User-Agent": "EcoVisionAI/1.0"})
+    with urllib.request.urlopen(req, timeout=180) as resp, open(dest, "wb") as out_f:
+        shutil.copyfileobj(resp, out_f, length=1024 * 1024)
+
+
 def _ensure_model_files() -> bool:
-    """Ensure ViT weights and label map exist locally, downloading from secrets URLs if configured."""
+    """Ensure ViT weights and label map exist locally, downloading (zip or raw files) from secrets if needed."""
     if DEFAULT_MODEL_PATH.exists() and DEFAULT_LABELS_PATH.exists():
         return True
 
-    model_url = _get_secret("ECOVISION_MODEL_URL", "")
-    labels_url = _get_secret("ECOVISION_LABELS_URL", "")
-    if not model_url or not labels_url:
+    model_url = _get_secret("ECOVISION_MODEL_URL", "").strip()
+    labels_url = _get_secret("ECOVISION_LABELS_URL", "").strip()
+    if not model_url:
         return False
 
     DEFAULT_MODEL_PATH.parent.mkdir(parents=True, exist_ok=True)
-    for url, dest in ((model_url, DEFAULT_MODEL_PATH), (labels_url, DEFAULT_LABELS_PATH)):
-        if not dest.exists():
-            req = urllib.request.Request(url, headers={"User-Agent": "EcoVisionAI/1.0"})
-            with urllib.request.urlopen(req, timeout=180) as resp, open(dest, "wb") as out_f:
-                out_f.write(resp.read())
+    if not DEFAULT_MODEL_PATH.exists():
+        tmp_path = DEFAULT_MODEL_PATH.parent / "_model_download.tmp"
+        try:
+            _download_to_path(model_url, tmp_path)
+            if zipfile.is_zipfile(tmp_path):
+                with zipfile.ZipFile(tmp_path, "r") as zf:
+                    for member in zf.infolist():
+                        if member.is_dir():
+                            continue
+                        name = Path(member.filename).name
+                        if name.endswith(".keras"):
+                            target = DEFAULT_MODEL_PATH
+                        elif name == DEFAULT_LABELS_PATH.name:
+                            target = DEFAULT_LABELS_PATH
+                        else:
+                            continue
+                        with zf.open(member) as src, open(target, "wb") as dst:
+                            shutil.copyfileobj(src, dst)
+            else:
+                tmp_path.replace(DEFAULT_MODEL_PATH)
+        finally:
+            if tmp_path.exists():
+                tmp_path.unlink()
+
+    if not DEFAULT_LABELS_PATH.exists() and labels_url:
+        _download_to_path(labels_url, DEFAULT_LABELS_PATH)
+
     return DEFAULT_MODEL_PATH.exists() and DEFAULT_LABELS_PATH.exists()
 
 
