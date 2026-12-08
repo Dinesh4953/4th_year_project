@@ -37,18 +37,26 @@ if TESSERACT_WIN.exists():
 SWM_RULES_PATH = Path("swm_rules/swm_rules_india.txt")
 DEFAULT_MODEL_PATH = Path("models/ecovision_vit_best.keras")
 DEFAULT_LABELS_PATH = Path("models/label_maps.json")
+
+
 def _get_secret(key: str, default: str = "") -> str:
-    """Read config from environment (.env) first, falling back to Streamlit Cloud secrets."""
+    """Read config from environment (.env) first, falling back silently to Streamlit Secrets if configured."""
     val = os.getenv(key, "")
     if val:
         return val
     try:
+        if hasattr(st.secrets, "load_if_populated"):
+            if not st.secrets.load_if_populated():
+                return default
+        else:
+            has_secrets = getattr(st.secrets, "_secrets", None) is not None or any(
+                Path(p).exists() for p in getattr(st.secrets, "_file_paths", ())
+            )
+            if not has_secrets:
+                return default
         return str(st.secrets.get(key, default))
     except Exception:
         return default
-
-
-LLM_MODEL = _get_secret("ECOVISION_LLM_MODEL", "openai/gpt-oss-20b")
 
 
 @keras.saving.register_keras_serializable(package="EcoVision")
@@ -310,7 +318,7 @@ def main() -> None:
     if not _ensure_model_files():
         st.error(
             "Saved ViT model not found in `models/`. Run Phase 1 training locally, "
-            "or set `ECOVISION_MODEL_URL` and `ECOVISION_LABELS_URL` in Streamlit Secrets."
+            "or set `ECOVISION_MODEL_URL` in Streamlit Secrets."
         )
         st.stop()
 
@@ -350,7 +358,8 @@ def main() -> None:
                 ocr_text = extract_ocr_text(raw_rgb)
 
                 retriever = load_swm_retriever()
-                llm = ChatGroq(groq_api_key=api_key, model=LLM_MODEL, temperature=0.1)
+                llm_model = _get_secret("ECOVISION_LLM_MODEL", "openai/gpt-oss-20b")
+                llm = ChatGroq(groq_api_key=api_key, model=llm_model, temperature=0.1)
                 rag_chain = build_direct_rag_chain(llm, retriever)
 
                 mat_search = (
